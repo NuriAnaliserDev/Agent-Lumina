@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/agent_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="LUMINA CORE"
+            android:fontFamily="monospace"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/lumina_cyan"
+            android:layout_marginBottom="8dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Unified AI Authentication System"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="12sp"
+            android:layout_marginBottom="32dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Email Address"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/et_auth_email"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="user@domain.com"
+            android:textColorHint="#40FFFFFF"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:backgroundTint="@color/lumina_cyan"
+            android:inputType="textEmailAddress"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Access Password"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginTop="24dp"
+            android:layout_marginBottom="8dp"/>
+
+        <EditText
+            android:id="@+id/et_auth_password"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="••••••••"
+            android:textColorHint="#40FFFFFF"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:backgroundTint="@color/lumina_cyan"
+            android:inputType="textPassword"/>
+
+        <!-- Loading Progress Bar -->
+        <ProgressBar
+            android:id="@+id/progress_auth"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="16dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            style="?android:attr/progressBarStyleSmall"/>
+
+        <Button
+            android:id="@+id/btn_auth_register"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="INITIALIZE NEW ACCOUNT"
+            android:fontFamily="monospace"
+            android:backgroundTint="@color/agent_text_secondary"
+            android:textColor="@color/agent_background"
+            android:layout_marginTop="32dp"/>
+
+        <Button
+            android:id="@+id/btn_auth_login"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="ESTABLISH CONNECTION (LOGIN)"
+            android:fontFamily="monospace"
+            android:backgroundTint="@color/lumina_cyan"
+            android:textColor="@color/agent_background"
+            android:layout_marginTop="12dp"/>
+
+        <TextView
+            android:id="@+id/tv_auth_status"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="System Ready."
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="10sp"
+            android:gravity="center"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>

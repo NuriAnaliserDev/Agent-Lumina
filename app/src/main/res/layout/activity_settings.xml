@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/agent_background">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/settings_title"
+            android:fontFamily="monospace"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:textColor="@color/agent_text_primary"
+            android:layout_marginBottom="32dp"/>
+
+        <!-- Theme Configuration -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/theme_title"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp"/>
+            
+        <RadioGroup
+            android:id="@+id/radio_group_theme"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="32dp">
+
+            <RadioButton
+                android:id="@+id/radio_theme_system"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_system"
+                android:textColor="@color/agent_text_primary"
+                android:buttonTint="@color/agent_text_primary"
+                android:fontFamily="monospace"/>
+                
+            <RadioButton
+                android:id="@+id/radio_theme_dark"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_dark"
+                android:textColor="@color/agent_text_primary"
+                android:buttonTint="@color/agent_text_primary"
+                android:fontFamily="monospace"/>
+                
+            <RadioButton
+                android:id="@+id/radio_theme_light"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/theme_light"
+                android:textColor="@color/agent_text_primary"
+                android:buttonTint="@color/agent_text_primary"
+                android:fontFamily="monospace"/>
+        </RadioGroup>
+
+        <!-- AI Configuration -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ai_config_title"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginBottom="12dp"/>
+
+        <RadioGroup
+            android:id="@+id/radio_group_ai_mode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:layout_marginBottom="16dp">
+
+            <RadioButton
+                android:id="@+id/radio_cloud"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_cloud"
+                android:textColor="@color/agent_text_primary"
+                android:buttonTint="@color/agent_text_primary"
+                android:fontFamily="monospace"/>
+
+            <RadioButton
+                android:id="@+id/radio_local"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/mode_local"
+                android:textColor="@color/agent_text_primary"
+                android:buttonTint="@color/agent_text_primary"
+                android:fontFamily="monospace"/>
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btn_lumina_account"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="🔑 Lumina Account / Register"
+            android:fontFamily="monospace"
+            android:backgroundTint="@color/lumina_purple"
+            android:textColor="@color/white"
+            android:layout_marginBottom="24dp"/>
+
+        <LinearLayout
+            android:id="@+id/layout_local_config"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/local_url_label"
+                android:fontFamily="monospace"
+                android:textColor="@color/agent_text_secondary"
+                android:textSize="12sp"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical">
+
+                <EditText
+                    android:id="@+id/et_local_url"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="http://localhost:11434"
+                    android:fontFamily="monospace"
+                    android:textColor="@color/agent_text_primary"
+                    android:backgroundTint="@color/agent_text_primary"
+                    android:inputType="textUri"/>
+
+                <Button
+                    android:id="@+id/btn_scan"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Scan"
+                    android:fontFamily="monospace"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/agent_text_secondary"
+                    android:textColor="@color/agent_background"/>
+            </LinearLayout>
+
+             <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AI Model Name (e.g., mistral, gemma:2b)"
+                android:fontFamily="monospace"
+                android:textColor="@color/agent_text_secondary"
+                android:textSize="12sp"
+                android:layout_marginTop="12dp"/>
+
+            <EditText
+                android:id="@+id/et_ai_model"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="mistral"
+                android:fontFamily="monospace"
+                android:textColor="@color/agent_text_primary"
+                android:backgroundTint="@color/agent_text_primary"
+                android:inputType="text"/>
+
+            <Button
+                android:id="@+id/btn_setup_wizard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="⚠️ Setup / Install Guide"
+                android:fontFamily="monospace"
+                android:textSize="12sp"
+                android:backgroundTint="#40FFFFFF"
+                android:textColor="@color/agent_text_primary"
+                android:layout_marginTop="8dp"/>
+        </LinearLayout>
+
+        <!-- Telegram Configuration -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Telegram Remote Control"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="14sp"
+            android:layout_marginTop="32dp"
+            android:layout_marginBottom="12dp"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Bot Token (from @BotFather)"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="12sp"/>
+
+        <EditText
+            android:id="@+id/et_tg_token"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="123456:ABC-DEF..."
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:backgroundTint="@color/agent_text_primary"
+            android:inputType="textPassword"/>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Admin Chat ID"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="12sp"
+            android:layout_marginTop="8dp"/>
+
+        <EditText
+            android:id="@+id/et_tg_chat_id"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="Your Telegram ID"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:backgroundTint="@color/agent_text_primary"
+            android:inputType="number"/>
+
+        <Button
+            android:id="@+id/btn_test_telegram"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Test Connection 🚀"
+            android:fontFamily="monospace"
+            android:backgroundTint="#0088cc"
+            android:textColor="@color/agent_background"
+            android:layout_marginTop="12dp"/>
+
+        <Button
+            android:id="@+id/btn_save"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/btn_save"
+            android:fontFamily="monospace"
+            android:backgroundTint="@color/agent_text_primary"
+            android:textColor="@color/agent_background"
+            android:layout_marginTop="24dp"/>
+
+    </LinearLayout>
+</ScrollView>

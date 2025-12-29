@@ -1,0 +1,37 @@
+<resources>
+    <string name="app_name">Agent Lumina</string>
+    <string name="welcome_message">Agent Lumina v1.0\nReady for input...\n</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="ai_config_title">AI Configuration</string>
+    <string name="mode_cloud">Cloud (Lumina System)</string>
+    <string name="mode_local">Local (Ollama)</string>
+    <string name="local_url_label">Local Server URL:</string>
+    <string name="btn_save">Save Configuration</string>
+    
+    <!-- Theme -->
+    <string name="theme_title">Interface Theme</string>
+    <string name="theme_system">System Default</string>
+    <string name="theme_dark">Dark (Space)</string>
+    <string name="theme_light">Light (Clean)</string>
+    
+    <!-- Local AI Wizard -->
+    <string name="scan_toast_start">Scanning local network (192.168.x.x)...</string>
+    <string name="scan_toast_found">Found Ollama at %s</string>
+    <string name="scan_toast_not_found">Ollama not found on local network.</string>
+    
+    <string name="wizard_step1_title">Step 1: Install Termux</string>
+    <string name="wizard_step1_msg">To use Local AI (Offline), you need a Linux environment like Termux.\n\nPlease install it, then come back here.</string>
+    <string name="wizard_btn_install">Install Termux</string>
+    
+    <string name="wizard_step2_title">Step 2: Setup Ollama</string>
+    <string name="wizard_step2_msg">Termux found! Now let\'s install the AI Brain.\n\n1. Copy this command.\n2. Paste it into Termux.\n3. Wait for it to finish.\n\nCommand:\n%s</string>
+    <string name="wizard_btn_copy_open">Copy &amp; Open Termux</string>
+    <string name="wizard_btn_copy_only">Only Copy</string>
+    <string name="wizard_toast_copied">Command Copied! Paste it in Termux.</string>
+    <string name="wizard_toast_simple_copied">Copied!</string>
+
+    <string name="cancel">Cancel</string>
+    <string name="accessibility_service_description">Agent Lumina requires this permission to see the screen and interact with other apps (Click, Scroll) on your behalf.</string>
+</resources>

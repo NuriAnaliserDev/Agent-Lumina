@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Agent Lumina</string>
+    <string name="welcome_message">Agent Lumina v1.0\nBuyruq kutilmoqda...\n</string>
+    
+    <!-- Settings -->
+    <string name="settings_title">Sozlamalar</string>
+    <string name="ai_config_title">AI Konfiguratsiyasi</string>
+    <string name="mode_cloud">Bulutli (Google Gemini)</string>
+    <string name="mode_local">Mahalliy (Ollama)</string>
+    <string name="local_url_label">Server Manzili:</string>
+    <string name="btn_save">Saqlash</string>
+    
+    <!-- Theme -->
+    <string name="theme_title">Mavzu (Dizayn)</string>
+    <string name="theme_system">Tizim (Avtomatik)</string>
+    <string name="theme_dark">Tun (Koinot)</string>
+    <string name="theme_light">Kun (Toza)</string>
+</resources>

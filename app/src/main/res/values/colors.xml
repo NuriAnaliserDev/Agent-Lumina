@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Lumina Palette (Dark/Space) -->
+    <color name="lumina_dark_bg">#050B14</color>
+    <color name="lumina_cyan">#00E5FF</color>
+    <color name="lumina_purple">#D500F9</color>
+    <color name="lumina_glass">#2600E5FF</color>
+
+    <!-- Lumina Palette (Light/Clean) -->
+    <color name="lumina_light_bg">#F5F5F7</color>
+    <color name="lumina_dark_text">#1D1D1F</color>
+
+    <!-- Semantic Colors (Light Mode) -->
+    <color name="agent_background">@color/lumina_light_bg</color>
+    <color name="agent_text_primary">@color/lumina_dark_text</color>
+    <color name="agent_text_secondary">@color/black</color>
+    <color name="agent_primary">@color/lumina_cyan</color>
+    <color name="agent_glass_panel">#10000000</color> <!-- Light glass -->
+</resources>

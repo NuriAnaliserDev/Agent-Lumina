@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic Colors (Dark Mode) -->
+    <color name="agent_background">@color/lumina_dark_bg</color>
+    <color name="agent_text_primary">@color/lumina_cyan</color>
+    <color name="agent_text_secondary">@color/white</color>
+    <color name="agent_glass_panel">@color/lumina_glass</color>
+</resources>

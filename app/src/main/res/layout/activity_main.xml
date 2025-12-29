@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/agent_background"
+    android:padding="8dp">
+
+    <!-- Status Bar with Progress Indicator -->
+    <LinearLayout
+        android:id="@+id/status_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingBottom="4dp">
+
+        <TextView
+            android:id="@+id/status_text"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Ready"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_secondary"
+            android:textSize="12sp"
+            android:visibility="gone"
+            android:paddingStart="4dp"/>
+
+        <ProgressBar
+            android:id="@+id/progress_indicator"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:indeterminate="true"
+            android:visibility="gone"
+            style="?android:attr/progressBarStyleSmall"
+            android:layout_marginEnd="8dp"/>
+    </LinearLayout>
+
+    <!-- Output Console Area -->
+    <ScrollView
+        android:id="@+id/scroll_view"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:scrollbars="vertical"
+        android:background="@color/agent_glass_panel">
+
+        <TextView
+            android:id="@+id/console_output"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:textSize="14sp"
+            android:text="@string/welcome_message"
+            android:textIsSelectable="true"
+            android:padding="8dp"/>
+    </ScrollView>
+
+    <!-- Command Input Area -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:background="#00000000"
+        android:paddingTop="8dp">
+
+        <TextView
+            android:id="@+id/prompt_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="$ "
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:textStyle="bold"
+            android:textSize="16sp"
+            android:paddingStart="4dp"
+            android:paddingEnd="2dp"/>
+
+        <ImageButton
+            android:id="@+id/btn_mic"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/agent_text_primary"
+            android:padding="8dp"
+            android:contentDescription="Voice Input" />
+
+        <EditText
+            android:id="@+id/command_input"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:fontFamily="monospace"
+            android:textColor="@color/agent_text_primary"
+            android:inputType="textNoSuggestions|textUri"
+            android:imeOptions="actionGo"
+            android:singleLine="true"
+            android:padding="8dp"
+            android:hint="Try 'ls'..."
+            android:textColorHint="#40FFFFFF" />
+
+        <ImageView
+            android:id="@+id/settings_button"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:src="@android:drawable/ic_menu_preferences"
+            android:padding="4dp"
+            android:layout_marginEnd="8dp"
+            android:clickable="true"
+            android:focusable="true"
+            android:contentDescription="@string/settings_title"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:tint="@color/agent_text_primary"/>
+
+    </LinearLayout>
+
+</LinearLayout>
