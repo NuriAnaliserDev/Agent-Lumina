@@ -1,5 +1,6 @@
 package com.example.terminal
 
+import com.example.terminal.network.GenerationResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -25,7 +26,7 @@ class AIHandler(private var apiKey: String) {
         localUrl = url
         localModel = model
     }
-    
+
 
 
     suspend fun generateCommand(userPrompt: String, currentDirectory: File, fileList: List<String>, chatHistory: List<String> = emptyList()): String {
@@ -109,11 +110,15 @@ class AIHandler(private var apiKey: String) {
                     return@withContext OllamaClient.generateResponse(localUrl, localModel, localSystemPrompt)
                 } else {
                     // Cloud Mode - Using Lumina API (Integrated Proxy)
-                    return@withContext com.example.terminal.network.LuminaClient.generateCommand(
+                    val result = com.example.terminal.network.LuminaClient.generateCommand(
                         apiKey = apiKey,
                         prompt = cloudSystemPrompt,
                         model = "gemini-1.5-flash"
                     )
+                    when (result) {
+                        is GenerationResult.Success -> result.content
+                        is GenerationResult.Error -> "AI Error: ${result.message}"
+                    }
                 }
             } catch (e: Exception) {
                 if (e.message?.contains("MissingFieldException") == true || e.message?.contains("Field 'details' is required") == true) {

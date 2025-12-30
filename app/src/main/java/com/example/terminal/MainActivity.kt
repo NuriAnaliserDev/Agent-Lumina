@@ -19,7 +19,6 @@ import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
 import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.viewModelScope
 import com.example.terminal.bridge.TermuxResultReceiver
 import com.example.terminal.database.AppDatabase
 import com.example.terminal.database.ChatMessage
@@ -30,6 +29,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import android.widget.ProgressBar
 
 /**
  * Main Terminal Activity for the Lumina Agent application.
@@ -355,12 +355,10 @@ class MainActivity : AppCompatActivity(), TermuxResultReceiver.TermuxListener {
     /**
      * Get secure setting from EncryptedSharedPreferences.
      */
-    private fun getSecureSetting(key: String, default: String): String {
-        return LuminaClient.getApiKeySecurely(this)?.let { token ->
-            // For non-auth settings, we still need some storage
-            // This is a simplified approach
-            getSharedPreferences("lumina_settings", MODE_PRIVATE).getString(key, default)
-        } ?: getSharedPreferences("lumina_settings", MODE_PRIVATE).getString(key, default) ?: default
+    private fun getSecureSetting(key: String, defaultValue: String): String {
+        return LuminaClient.getApiKeySecurely(this)?.let {
+            getSharedPreferences("lumina_settings", MODE_PRIVATE).getString(key, defaultValue)
+        } ?: getSharedPreferences("lumina_settings", MODE_PRIVATE).getString(key, defaultValue) ?: defaultValue
     }
 
     /**
